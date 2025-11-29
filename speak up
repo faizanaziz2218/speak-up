@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.example.speakupgame" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>SpeakUp Game</name>
+    <description>
+        A simple language learning game focusing on listening and speaking practice.
+    </description>
+    <author email="dev@example.com" href="http://example.com">
+        Your Name Here
+    </author>
+    <content src="speakup_online.html" />
+    
+    <!-- Required permissions for microphone access (Crucial for the game) -->
+    <preference name="AndroidPersistentFileLocation" value="Internal" />
+    <preference name="CameraUsesGeolocation" value="false" />
+
+    <!-- Allow the app to use the microphone and access the Web Speech API -->
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+    <platform name="android">
+        <!-- Add standard icon and splash screen configuration here if you were building the app -->
+        <preference name="AndroidTargetSdkVersion" value="33" />
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <uses-permission android:name="android.permission.RECORD_AUDIO" />
+        </config-file>
+    </platform>
+    
+    <platform name="ios">
+        <!-- Add standard icon and splash screen configuration here if you were building the app -->
+        <config-file target="*-Info.plist" parent="NSMicrophoneUsageDescription">
+            <string>We need microphone access for the speech recognition game feature.</string>
+        </config-file>
+    </platform>
+</widget>
